@@ -17,7 +17,61 @@
 
   <link rel="stylesheet" href="style.css" />
 </head>
-<body>
+<body class="is-loading">
+
+  <!-- ========== INTRO SCREEN ========== -->
+  <div class="intro" id="intro" aria-hidden="true">
+    <!-- 背景画像（フェードイン） -->
+    <div class="intro-bg">
+      <img src="images/hero.png" alt="" class="intro-bg-img" />
+      <div class="intro-bg-overlay"></div>
+    </div>
+
+    <!-- ロゴ（中央、最初に表示） -->
+    <div class="intro-logo" id="intro-logo">
+      <span class="intro-logo-ja">水上工芸</span>
+      <span class="intro-logo-en">MIZUKAMI KOUGEI</span>
+    </div>
+
+    <!-- キャッチコピー（左下） -->
+    <div class="intro-catch" id="intro-catch">
+      <h1 class="intro-catch-headline">空間に、<br />想いを刻む。</h1>
+      <div class="intro-catch-body">
+        <p>私たちは道具をパートナーと呼ぶ。</p>
+        <p>職人の手から生まれる品質は、空間に魂を宿す。</p>
+        <p>その誇りとともに、水上工芸はあり続ける。</p>
+      </div>
+    </div>
+
+    <!-- 右端縦書きボタン -->
+    <div class="intro-side-btns" id="intro-side-btns">
+      <button class="intro-side-btn" id="intro-brand-btn" aria-label="ブランドテーマを見る">
+        <span>Brand Story</span>
+      </button>
+    </div>
+
+    <!-- 右下スクロールテキスト -->
+    <p class="intro-scroll" id="intro-scroll">Scroll for Mizukami</p>
+
+    <!-- ブランドテーマオーバーレイ -->
+    <div class="intro-brand-overlay" id="intro-brand-overlay">
+      <button class="intro-brand-close" id="intro-brand-close" aria-label="閉じる">close</button>
+      <div class="intro-brand-content">
+        <h2>光と影が生む、品質。<span>QUALITY BORN FROM LIGHT AND SHADOW.</span></h2>
+        <div class="intro-brand-text">
+          <p>空間づくりとは、光を設計する仕事だと私たちは考えます。<br />
+          壁の素材、床の質感、照明の角度——<br />
+          そのすべてが「陰翳」を生み出し、人の心を動かす。</p>
+          <p>長年使い込んだ鉋が木を削る瞬間、<br />
+          墨壷が線を引く瞬間にも、光と影が宿る。<br />
+          その繊細な機微を知る職人だけが、<br />
+          真に上質な空間を生み出すことができる。</p>
+          <p>水上工芸が届けるのは、単なる施工ではない。<br />
+          空間に刻まれた、職人の想いそのものです。</p>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <!-- ========== HEADER ========== -->
   <header class="site-header" id="site-header">

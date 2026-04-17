@@ -5,6 +5,92 @@
 (function () {
   'use strict';
 
+  // ============================================================
+  // INTRO ANIMATION
+  // ============================================================
+  const intro         = document.getElementById('intro');
+  const introLogo     = document.getElementById('intro-logo');
+  const introCatch    = document.getElementById('intro-catch');
+  const introBg       = intro ? intro.querySelector('.intro-bg') : null;
+  const introSideBtns = document.getElementById('intro-side-btns');
+  const introScroll   = document.getElementById('intro-scroll');
+  const introBrandBtn = document.getElementById('intro-brand-btn');
+  const introBrandOverlay = document.getElementById('intro-brand-overlay');
+  const introBrandClose   = document.getElementById('intro-brand-close');
+  const catchBodyPs   = introCatch ? introCatch.querySelectorAll('.intro-catch-body p') : [];
+
+  function runIntro() {
+    if (!intro) return;
+
+    // Phase 1 (0.3s): ロゴをフェードイン
+    setTimeout(() => {
+      introLogo.classList.add('visible');
+    }, 300);
+
+    // Phase 2 (1.6s): 背景画像をフェードイン
+    setTimeout(() => {
+      introBg.classList.add('visible');
+    }, 1600);
+
+    // Phase 3 (2.4s): ロゴを中央から消し、キャッチコピー表示
+    setTimeout(() => {
+      introLogo.classList.add('move-to-corner');
+    }, 2400);
+
+    setTimeout(() => {
+      introCatch.classList.add('visible');
+      catchBodyPs.forEach((p) => p.classList.add('visible'));
+    }, 2800);
+
+    // Phase 4 (3.4s): サイドボタン・スクロールテキスト表示
+    setTimeout(() => {
+      if (introSideBtns) introSideBtns.classList.add('visible');
+      if (introScroll)   introScroll.classList.add('visible');
+    }, 3400);
+
+    // Phase 5: スクロールでイントロを閉じる
+    let introScrolled = false;
+    function closeIntroOnScroll() {
+      if (introScrolled) return;
+      introScrolled = true;
+      closeIntro();
+      window.removeEventListener('wheel', closeIntroOnScroll);
+      window.removeEventListener('touchmove', closeIntroOnScroll);
+    }
+    // 3.5秒後からスクロール検知を有効化
+    setTimeout(() => {
+      window.addEventListener('wheel', closeIntroOnScroll, { passive: true });
+      window.addEventListener('touchmove', closeIntroOnScroll, { passive: true });
+    }, 3500);
+  }
+
+  function closeIntro() {
+    intro.classList.add('is-done');
+    document.body.classList.remove('is-loading');
+    setTimeout(() => {
+      intro.classList.add('is-hidden');
+      intro.setAttribute('aria-hidden', 'true');
+    }, 900);
+  }
+
+  // Brand Story オーバーレイ開閉
+  if (introBrandBtn && introBrandOverlay) {
+    introBrandBtn.addEventListener('click', () => {
+      introBrandOverlay.classList.add('visible');
+    });
+  }
+  if (introBrandClose && introBrandOverlay) {
+    introBrandClose.addEventListener('click', () => {
+      introBrandOverlay.classList.remove('visible');
+    });
+    // ESCキーでも閉じる
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') introBrandOverlay.classList.remove('visible');
+    });
+  }
+
+  runIntro();
+
   // --- Header scroll effect ---
   const header = document.getElementById('site-header');
   let lastScrollY = 0;
